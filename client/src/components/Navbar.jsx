@@ -59,6 +59,9 @@ export default function Navbar() {
             <span className="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
               AI LIVE
             </span>
+            <span className="block text-[9px] font-semibold tracking-wide text-slate-500">
+              Coded by Abhinav
+            </span>
           </div>
         </Link>
 

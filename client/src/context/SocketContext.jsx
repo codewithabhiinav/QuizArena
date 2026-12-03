@@ -1,5 +1,12 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState
+} from 'react';
+
 import { io } from 'socket.io-client';
+import { API_BASE_URL } from '../utils/apiConfig';
 
 const SocketContext = createContext();
 
@@ -8,15 +15,17 @@ export const SocketProvider = ({ children }) => {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    // Socket connects to window origin or standard dev port
-    const socketInstance = io(window.location.origin, {
-      transports: ['websocket', 'polling'],
+    const socketInstance = io(API_BASE_URL, {
+      transports: ['polling', 'websocket'],
+      withCredentials: true,
+      reconnection: true,
       reconnectionAttempts: 10,
-      reconnectionDelay: 1000
+      reconnectionDelay: 1000,
+      timeout: 20000
     });
 
     socketInstance.on('connect', () => {
-      console.log('[Socket] Connected with ID:', socketInstance.id);
+      console.log('[Socket] Connected:', socketInstance.id);
       setConnected(true);
     });
 
@@ -25,13 +34,15 @@ export const SocketProvider = ({ children }) => {
       setConnected(false);
     });
 
-    socketInstance.on('connect_error', (err) => {
-      console.warn('[Socket] Connection error:', err.message);
+    socketInstance.on('connect_error', (error) => {
+      console.error('[Socket] Error:', error.message);
+      setConnected(false);
     });
 
     setSocket(socketInstance);
 
     return () => {
+      socketInstance.removeAllListeners();
       socketInstance.disconnect();
     };
   }, []);

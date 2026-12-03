@@ -10,6 +10,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { SocketProvider } from './context/SocketContext';
+import './utils/apiConfig';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-        <p>© {new Date().getFullYear()} QuizArena Platform. University Capstone Production Project.</p>
+        <p>© {new Date().getFullYear()} QuizArena Platform. Coded by Abhinav. University Capstone Production Project.</p>
         <p className="flex items-center space-x-1 mt-2 sm:mt-0">
           <span>Engineered with precision for EdTech and Gamified Learning</span>
         </p>

@@ -1,5 +1,7 @@
 # ⚡ QuizArena – AI-Powered Live Quiz & Learning Platform
 
+**Coded by Abhinav**
+
 A production-ready, full-stack **MERN (MongoDB, Express, React, Node.js)** real-time multiplayer quiz and learning platform. Teachers can create and host live quizzes, students join using unique room PINs, answer synchronized timed questions, compete with classmates on animated live leaderboards, and view comprehensive performance analytics.
 
 ---
@@ -121,6 +123,16 @@ QuizArena/
 ---
 
 ## 🛠️ Environment Configuration
+
+### Deploying the frontend and backend separately
+
+Set the Vercel project's **Root Directory** to `client`. The included `vercel.json` rewrite lets React Router routes such as `/register` load directly. The Vite frontend can be hosted on Vercel, but the Express API and Socket.IO server must run on a Node.js host such as Render. In the Vercel project's **Environment Variables**, set:
+
+```env
+VITE_API_URL=https://<your-render-service>.onrender.com
+```
+
+Use the backend's origin only (no `/api` suffix), then redeploy the frontend. The frontend uses this URL for both REST API requests and Socket.IO connections. For local development, create `client/.env` from `client/.env.example`; without it, Vite's `/api` and `/socket.io` development proxies are used.
 
 `server/.env`:
 ```env
